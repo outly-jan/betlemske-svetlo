@@ -212,13 +212,18 @@
 	display: grid;
 	grid-template-columns: minmax(6em, max-content) 1fr;
 	margin: 0;
-	padding: .3em .7em .5em;
-	gap: .3em .6em;
-	align-items: center;
+	padding: 0 .7em .2em;
+	column-gap: 0;
+	align-items: start;
 }
-.bs-karta-seznam dt { font-weight: 600; margin: 0; }
+/* Řádek = dvojice dt + dd; tenká linka mezi oddíly, název zarovnaný nahoru. */
+.bs-karta-seznam dt,
+.bs-karta-seznam dd { margin: 0; padding: .35em 0; }
+.bs-karta-seznam dt { font-weight: 600; line-height: 1.8em; padding-right: .6em; }
+.bs-karta-seznam dt + dd { min-height: 1.8em; }
+.bs-karta-seznam dt:not(:first-child),
+.bs-karta-seznam dt:not(:first-child) + dd { border-top: 1px solid #ece9e2; }
 .bs-karta-seznam dt.bs-sl-vedouci { color: #2f5d8a; }
-.bs-karta-seznam dd { margin: 0; }
 
 @media (max-width: 700px) {
 	.bs-tabulka-obal { display: none; }

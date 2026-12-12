@@ -283,7 +283,7 @@
 			var hotovo = false;
 			var input = el( 'input', {
 				type: 'text', className: 'bs-input', maxlength: 2000,
-				placeholder: 'Přezdívka, další…',
+				placeholder: 'Přezdívka',
 				'aria-label': 'Přidat do ' + oddil.nazev + ', ' + slot.nazev + ' (víc jmen oddělte čárkou)',
 				'data-bs-fokus': 'p|' + slot.klic + '|' + oddil.klic + '|' + pohled,
 				onkeydown: function ( e ) {

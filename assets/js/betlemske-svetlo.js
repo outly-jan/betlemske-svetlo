@@ -64,6 +64,10 @@
 		return null;
 	}
 
+	function pocetSloupcuVedoucich() {
+		return stav.sloupce.filter( function ( so ) { return so.vedouci; } ).length;
+	}
+
 	function najdiSlot( klic ) {
 		for ( var i = 0; i < stav.sloty.length; i++ ) {
 			if ( stav.sloty[ i ].klic === klic ) return stav.sloty[ i ];
@@ -400,10 +404,12 @@
 				return acc;
 			}, [] ).concat( [
 				el( 'dt', { text: 'Dětí celkem' } ),
-				el( 'dd', { text: String( soucty.deti ) + ( soucty.detiNejiste ? ' (' + soucty.detiNejiste + ' ?)' : '' ) } ),
+				el( 'dd', { text: String( soucty.deti ) + ( soucty.detiNejiste ? ' (' + soucty.detiNejiste + ' ?)' : '' ) } )
+			] ).concat( pocetSloupcuVedoucich() > 1 ? [
+				// Při jediném sloupci vedoucích by řádek jen opakoval jeho součet.
 				el( 'dt', { text: 'Vedoucích celkem' } ),
 				el( 'dd', { text: String( soucty.vedouci ) } )
-			] ) )
+			] : [] ) )
 		] ) );
 
 		return el( 'div', { className: 'bs-karty' }, karty );

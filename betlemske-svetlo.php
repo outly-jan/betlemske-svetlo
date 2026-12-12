@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Betlémské světlo – rozpis rozdávání
  * Description: Rozpis, které dítě rozdává Betlémské světlo v jaké hodině. Středisko Chlumec nad Cidlinou. Shortcode [betlemske_svetlo].
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires PHP: 7.4
  * Text Domain: betlemske-svetlo
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BS_VERZE', '1.0.1' );
+define( 'BS_VERZE', '1.0.2' );
 define( 'BS_DB_VERZE', '1' );
 define( 'BS_SOUBOR', __FILE__ );
 define( 'BS_DIR', plugin_dir_path( __FILE__ ) );
